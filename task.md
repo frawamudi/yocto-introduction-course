@@ -35,27 +35,45 @@ build one version.
   single-branch clone? When would each matter?
 - *Hint:* look at `--depth` and `--branch`. Build a known release
   (e.g. `v2024.10`), not random `master`.
+- *Answer:* 
+  
+Use a Full Clone When:
+
+• Active daily development: You are writing code, reviewing history (git blame / git log), switching between feature branches, or debugging regressions with git bisect.
+• Managing forks and upstream branches: Like your yocto-introduction-course setup, where you need to fetch multiple homework branches, merge upstream updates, and push tags cleanly.
+• Small-to-medium repositories: If a repo is only a few megabytes, a full clone takes seconds anyway, so there is no practical downside to having the complete history.
+
+Use a Shallow, Single-Branch Clone When:
+
+• CI/CD pipelines & automated builds: Automated build servers only need the latest code snapshot to compile and test, where saving bandwidth and build minutes on every run matters.
+• Massive repositories (like the Linux kernel or Yocto layers): Repositories with decades of commits or large binary assets can take gigabytes of disk space and many minutes to clone; --depth=1 lets you read or compile the latest version right away.
+• One-off builds or quick code inspection: You just want to compile a tool from source once or read the current codebase without contributing back or keeping a long-term working copy.
 
 **Task 1.2 — Identify your board.**
 Read `doc/board/broadcom/raspberrypi.rst` in the source tree.
 - Write down your board's **architecture** (32-bit vs 64-bit).
+  *Answer:* `64-bit`
 - Write down the **`defconfig` name** for your model.
+  *Answer:* `rpi_arm64_defconfig`
 
 **Task 1.3 — Install the toolchain.**
 Read `doc/build/gcc.rst` and follow the instructions for *your* Linux
 distribution and the cross-compiler for *your* architecture.
 - *Decision:* a 32-bit Rpi needs the ARM32 cross toolchain; a 64-bit Rpi needs
   the ARM64 one. Which does your board need (from Task 1.2)?
+  *Answer:* Using raspberrypi 3b board choose to use `64-bit`.
 
 **Task 1.4 — Configure the build.**
 Apply the `defconfig` you found. Build into a separate `build/` output dir so the
 source tree stays clean.
 - *Hint:* U-Boot's build uses `make O=<dir> <defconfig>`.
+  *Answer:*  `make O=build rpi_arm64_defconfig`
 
 **Task 1.5 — Point the build at your cross-compiler.**
 Before building, tell the build system which toolchain and architecture to use.
 - *Hint:* two environment variables — one names the toolchain prefix, one names
   the architecture.
+  *Answer:*  `export CROSS_COMPILE=aarch64-linux-` and `export ARCH=arm64`
 
 **Task 1.6 — Build, then collect the outputs.**
 Build the binaries, then copy these two files into a **separate working folder**
@@ -65,6 +83,7 @@ Build the binaries, then copy these two files into a **separate working folder**
 - *Question:* the DTB filename encodes your model. For Rpi 4 it's
   `bcm2711-rpi-4-b.dtb`. What is the pattern, and what would the file be called
   for a Raspberry Pi 2 Model B?
+  *Answer:*  `bcm2836-rpi-2-b.dtb`
 
 
 ## 💾 Part 2 — Prepare Binaries and Flash the SD Card
