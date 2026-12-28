@@ -1,0 +1,8 @@
+Please press Enter to activate this console.
+~ # uname -r
+6.18.68-v8-mudiaga+
+~ # cat /proc/version
+Linux version 6.18.68-v8-mudiaga+ (mudiaga@mudi) (aarch64-linux-gcc.br_real (Buildroot 2021.11-12449-g1bef613319) 13.3.0, GNU ld (GNU Binutils) 2.41) #3 SMP PREEMPT Wed Dec 23 17:25:29 WAT 2026
+~ # cat /proc/cmdline
+console=ttyAMA0,115200 earlycon=pl011,0x3f201000 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait rw
+~ #
